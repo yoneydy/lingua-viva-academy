@@ -144,7 +144,8 @@ model ClassSession {
   teacherId   String
   title       String
   description String?
-  meetingUrl  String?
+  meetingUrl      String?
+  meetingPlatform String? // zoom | meet
   scheduledAt DateTime
   durationMin Int       @default(60)
   status      String    @default("scheduled") // scheduled | live | completed | cancelled

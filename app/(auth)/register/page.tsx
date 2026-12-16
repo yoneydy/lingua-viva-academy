@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { signIn } from 'next-auth/react'
-import { GraduationCap, Loader2 } from 'lucide-react'
+import { GraduationCap, Loader2, ArrowLeft } from 'lucide-react'
 import { toast } from 'sonner'
 
 export default function RegisterPage() {
@@ -32,6 +32,9 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-amber-50 flex items-center justify-center p-4">
+      <Link href="/" className="fixed top-5 left-5 flex items-center gap-1.5 text-sm text-slate-500 hover:text-green-700 transition-colors bg-white/80 backdrop-blur px-3 py-2 rounded-xl border border-slate-200 shadow-sm">
+        <ArrowLeft size={14} /> Inicio
+      </Link>
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex flex-col items-center gap-1">

@@ -75,6 +75,49 @@ async function main() {
       update: {},
       create: { id: 'seed-payment-1', userId: student.id, enrollmentId: enrollment.id, amount: a1.price, status: 'paid', paidAt: new Date() },
     })
+
+    // Sample class sessions with Zoom and Google Meet
+    const nextWeek = new Date()
+    nextWeek.setDate(nextWeek.getDate() + 3)
+    nextWeek.setHours(18, 0, 0, 0)
+
+    const nextWeek2 = new Date()
+    nextWeek2.setDate(nextWeek2.getDate() + 7)
+    nextWeek2.setHours(19, 0, 0, 0)
+
+    await db.classSession.upsert({
+      where: { id: 'seed-session-1' },
+      update: {},
+      create: {
+        id: 'seed-session-1',
+        courseId: a1.id,
+        teacherId: teacher.id,
+        title: 'Clase en vivo – Pronunciación A1',
+        description: 'Práctica oral de saludos y presentaciones',
+        meetingUrl: 'https://zoom.us/j/123456789',
+        meetingPlatform: 'zoom',
+        scheduledAt: nextWeek,
+        durationMin: 60,
+        status: 'scheduled',
+      },
+    })
+
+    await db.classSession.upsert({
+      where: { id: 'seed-session-2' },
+      update: {},
+      create: {
+        id: 'seed-session-2',
+        courseId: a1.id,
+        teacherId: teacher.id,
+        title: 'Tutoría grupal – Vocabulario cotidiano',
+        description: 'Repaso de vocabulario con ejercicios en vivo',
+        meetingUrl: 'https://meet.google.com/abc-defg-hij',
+        meetingPlatform: 'meet',
+        scheduledAt: nextWeek2,
+        durationMin: 90,
+        status: 'scheduled',
+      },
+    })
   }
 
   console.log('✅ Seed completed')

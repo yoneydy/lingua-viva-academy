@@ -6,9 +6,10 @@ import { Clock, Users, BookOpen, ChevronDown, ArrowLeft, Award } from 'lucide-re
 
 export const dynamic = 'force-dynamic'
 
-export default async function CourseDetailPage({ params }: { params: { slug: string } }) {
+export default async function CourseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   const course = await db.course.findUnique({
-    where: { slug: params.slug },
+    where: { slug },
     include: {
       modules: {
         orderBy: { order: 'asc' },
